@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.env*
+.claude/
+
+# File proyek yang bukan bagian dari web (tetap disimpan lokal)
+*.docx
+*.pdf
+*.mp4
+*.webm

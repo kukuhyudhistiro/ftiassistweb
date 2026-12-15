@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FTI Assistant — Universitas Merdeka Malang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ff:'DM Sans',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;--bg0:#F5F6F8;--bg1:#FFF;--bg2:#EEF0F4;--bg3:#E4E7ED;--glass:rgba(255,255,255,.78);--t0:#0C1222;--t1:#3B4558;--t2:#7A8599;--t3:#A5AEBB;--bd:#DDE1E9;--bds:#EEF0F4;--pri:#1558B0;--pri-fg:#FFF;--pri10:#E8F0FB;--pri20:#C5DAEF;--priG:linear-gradient(145deg,#1558B0,#0D3F85 55%,#1A2F6F);--acc:#D97706;--acc10:#FEF3C7;--gn:#16A34A;--gn10:#DCFCE7;--rd:#DC2626;--rd10:#FEE2E2;--vt:#7C3AED;--vt10:#EDE9FE;--sh-s:0 1px 2px rgba(12,18,34,.05);--sh-m:0 4px 20px rgba(12,18,34,.07);--sh-l:0 12px 40px rgba(12,18,34,.10);--cbu:var(--pri);--cbb:var(--bg1);--r-s:8px;--r-m:12px;--r-l:16px}
+[data-theme="dark"]{--bg0:#0A0E19;--bg1:#111827;--bg2:#1A2036;--bg3:#232B44;--glass:rgba(17,24,39,.82);--t0:#F0F2F6;--t1:#B0B8C9;--t2:#6B7893;--t3:#3E4A63;--bd:#1E2840;--bds:#161D30;--pri:#5B9CF6;--pri-fg:#0A0E19;--pri10:#152040;--pri20:#1A2D55;--priG:linear-gradient(145deg,#5B9CF6,#3B7DE0 55%,#2563EB);--acc:#F59E0B;--acc10:#2D200A;--gn:#4ADE80;--gn10:#0D2818;--rd:#F87171;--rd10:#2D0A0A;--vt:#A78BFA;--vt10:#1E0A3E;--sh-s:0 1px 2px rgba(0,0,0,.3);--sh-m:0 4px 20px rgba(0,0,0,.35);--sh-l:0 12px 40px rgba(0,0,0,.4);--cbu:#2563EB;--cbb:var(--bg2)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{font-family:var(--ff);background:var(--bg0);color:var(--t0);min-height:100vh;transition:background .35s,color .35s;overflow-x:hidden}
+a{color:var(--pri);text-decoration:none}a:hover{text-decoration:underline}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+button{font-family:inherit;cursor:pointer;border:none;background:none}textarea{font-family:inherit}
+
+/* TOPBAR */
+.tb{position:sticky;top:0;z-index:90;height:58px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--bd);transition:background .3s}
+.tb-b{display:flex;align-items:center;gap:10px}
+.tb-logo{width:34px;height:34px;border-radius:9px;background:var(--priG);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;font-family:var(--fm);box-shadow:0 2px 8px rgba(21,88,176,.35)}
+.tb-n{font-size:.92rem;font-weight:700;color:var(--t0);letter-spacing:-.2px}
+.tb-s{font-size:.62rem;color:var(--t2);font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.tb-nav{display:flex;gap:2px}
+.tb-l{padding:6px 13px;font-size:.8rem;font-weight:600;color:var(--t2);border-radius:var(--r-s);transition:all .15s}
+.tb-l:hover{color:var(--t0);background:var(--bg2)}
+.tb-l.on{color:var(--pri);background:var(--pri10)}
+.tb-r{display:flex;align-items:center;gap:8px}
+.tsw{position:relative;width:40px;height:22px;border-radius:11px;background:var(--bg3);border:1px solid var(--bd);cursor:pointer;transition:background .3s}
+.tsw::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--pri);transition:transform .3s cubic-bezier(.4,0,.2,1);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+[data-theme="dark"] .tsw::after{transform:translateX(18px)}
+.tsw .ti{position:absolute;top:50%;transform:translateY(-50%);font-size:10px;line-height:1}.tsw .ti.s{left:3px}.tsw .ti.m{right:3px}
+
+/* VIEWS */
+.pg{display:none;flex:1;flex-direction:column}.pg.on{display:flex}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:48px 20px 42px;text-align:center;background:var(--priG)}
+.hero::before{content:'';position:absolute;inset:0;opacity:.06;background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:26px 26px}
+.hero-in{position:relative;z-index:1;max-width:620px;margin:0 auto}
+.hero-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);color:#fff;font-size:.7rem;font-weight:700;padding:4px 13px;border-radius:999px;margin-bottom:16px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);letter-spacing:.2px}
+.dot{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;animation:bk 2s infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{color:#fff;font-size:1.9rem;font-weight:800;line-height:1.18;letter-spacing:-.5px;margin-bottom:8px}
+.hero h1 span{display:block;font-size:1.05rem;font-weight:500;opacity:.8;margin-top:4px;letter-spacing:0}
+.hero p{color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.55;max-width:460px;margin:0 auto 24px}
+.hero-nums{display:flex;justify-content:center;gap:36px;flex-wrap:wrap}
+.hn{text-align:center}.hn b{display:block;font-size:1.4rem;color:#fff;font-family:var(--fm);font-weight:700}.hn small{font-size:.65rem;color:rgba(255,255,255,.58);text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+
+/* DASHBOARD */
+.dash{max-width:1060px;margin:0 auto;padding:24px 20px 44px;width:100%}
+.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dt{font-size:1.02rem;font-weight:700;letter-spacing:-.2px}
+.db{font-size:.66rem;font-weight:600;color:var(--t2);background:var(--bg2);padding:3px 9px;border-radius:5px}
+.qr{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:24px}
+.qb{padding:6px 12px;font-size:.76rem;font-weight:600;color:var(--t1);background:var(--bg1);border:1px solid var(--bd);border-radius:var(--r-s);display:inline-flex;align-items:center;gap:4px;transition:all .18s}
+.qb:hover{border-color:var(--pri);color:var(--pri);background:var(--pri10);transform:translateY(-1px)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.cd{background:var(--bg1);border:1px solid var(--bd);border-radius:var(--r-l);padding:20px;transition:all .22s;position:relative;overflow:hidden}
+.cd:hover{border-color:var(--pri);box-shadow:var(--sh-m);transform:translateY(-2px)}
+.cdh{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.ci{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
+.ci.bl{background:var(--pri10);color:var(--pri)}.ci.gr{background:var(--gn10);color:var(--gn)}.ci.or{background:var(--acc10);color:var(--acc)}.ci.vi{background:var(--vt10);color:var(--vt)}.ci.rd{background:var(--rd10);color:var(--rd)}
+.ct{font-size:.88rem;font-weight:700;color:var(--t0);letter-spacing:-.1px}
+.cs{font-size:.68rem;color:var(--t2);font-weight:500}
+.cb{font-size:.82rem;color:var(--t1);line-height:1.7}
+.cb ul{list-style:none;padding:0}.cb li{padding:3px 0 3px 15px;position:relative}.cb li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--pri);opacity:.4}
+.cf{margin-top:12px;padding-top:9px;border-top:1px solid var(--bds);display:flex;align-items:center;justify-content:space-between}
+.cfs{font-size:.68rem;font-weight:600;color:var(--pri);display:inline-flex;align-items:center;gap:3px}.cfs:hover{text-decoration:underline}
+.cft{font-size:.63rem;color:var(--t3);font-weight:500}
+
+/* CHAT PAGE */
+.cp{max-width:780px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column}
+.cht{padding:16px 18px 12px;border-bottom:1px solid var(--bd);background:var(--bg1)}
+.chtt{font-size:1rem;font-weight:700;margin-bottom:9px;letter-spacing:-.2px}
+.tgs{display:flex;flex-wrap:wrap;gap:4px}
+.tg{padding:4px 10px;font-size:.71rem;font-weight:600;color:var(--pri);background:var(--pri10);border:1px solid rgba(21,88,176,.1);border-radius:var(--r-s);transition:all .15s;white-space:nowrap}
+[data-theme="dark"] .tg{border-color:rgba(91,156,246,.12)}
+.tg:hover{background:var(--pri);color:var(--pri-fg);transform:translateY(-1px)}
+.ms{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--bg0)}
+.mg{display:flex;gap:8px;max-width:82%;animation:mu .3s cubic-bezier(.16,1,.3,1)}
+@keyframes mu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.mg.u{margin-left:auto;flex-direction:row-reverse}
+.ma{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:.75rem;flex-shrink:0;font-weight:700}
+.mg.b .ma{background:var(--priG);color:#fff}.mg.u .ma{background:var(--bg3);color:var(--t1)}
+.mb{padding:10px 14px;border-radius:13px;font-size:.84rem;line-height:1.65}
+.mg.u .mb{background:var(--cbu);color:#fff;border-bottom-right-radius:4px}
+.mg.b .mb{background:var(--cbb);color:var(--t0);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.mb a{color:var(--pri);font-weight:600}.mg.u .mb a{color:rgba(255,255,255,.85);text-decoration:underline}
+.mb .ref{display:inline-flex;align-items:center;gap:3px;margin-top:7px;padding:3px 8px;background:var(--pri10);border-radius:5px;font-size:.7rem;font-weight:600;color:var(--pri)}
+.mt{font-size:.6rem;color:var(--t3);margin-top:3px}.mg.u .mt{text-align:right}
+.wl{text-align:center;padding:28px 14px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.wl-a{width:48px;height:48px;border-radius:13px;background:var(--priG);color:#fff;font-size:1.3rem;display:grid;place-items:center;box-shadow:0 4px 14px rgba(21,88,176,.3)}
+.wl h3{font-size:1rem;font-weight:700}.wl p{font-size:.82rem;color:var(--t1);line-height:1.55;max-width:360px}
+.tp{display:none;gap:8px;max-width:82%}.tp.on{display:flex}
+.tpd{display:flex;gap:3px;padding:12px 14px;background:var(--cbb);border:1px solid var(--bd);border-radius:13px;border-bottom-left-radius:4px}
+.td{width:6px;height:6px;border-radius:50%;background:var(--t3);animation:bn 1.4s infinite}.td:nth-child(2){animation-delay:.18s}.td:nth-child(3){animation-delay:.36s}
+@keyframes bn{0%,80%,100%{transform:scale(.65);opacity:.35}40%{transform:scale(1);opacity:1}}
+.cin{padding:12px 18px 16px;background:var(--bg1);border-top:1px solid var(--bd)}
+.ciw{display:flex;align-items:flex-end;gap:6px;background:var(--bg2);border:2px solid var(--bd);border-radius:var(--r-m);padding:4px;transition:border-color .2s}
+.ciw:focus-within{border-color:var(--pri);box-shadow:0 0 0 3px rgba(21,88,176,.08)}
+[data-theme="dark"] .ciw:focus-within{box-shadow:0 0 0 3px rgba(91,156,246,.1)}
+.cta{flex:1;border:none;background:none;padding:8px 10px;font-size:.86rem;color:var(--t0);resize:none;min-height:22px;max-height:100px;line-height:1.5;outline:none}
+.cta::placeholder{color:var(--t3)}
+.sb{width:36px;height:36px;border-radius:9px;background:var(--priG);color:#fff;display:grid;place-items:center;flex-shrink:0;transition:all .18s;box-shadow:0 2px 8px rgba(21,88,176,.3)}
+.sb:hover{transform:scale(1.06)}.sb:active{transform:scale(.94)}.sb:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.sb svg{width:15px;height:15px}
+.cdi{text-align:center;font-size:.64rem;color:var(--t3);margin-top:6px;line-height:1.4}.cdi a{color:var(--pri);font-weight:600}
+
+/* TENTANG */
+.ab{max-width:700px;margin:0 auto;padding:28px 20px;width:100%}
+.ac{background:var(--bg1);border:1px solid var(--bd);border-radius:var(--r-l);padding:24px;margin-bottom:14px}
+.ac h2{font-size:1.05rem;font-weight:700;margin-bottom:10px;letter-spacing:-.2px}
+.ac p{font-size:.84rem;color:var(--t1);line-height:1.7;margin-bottom:7px}
+.cog{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:12px}
+.coi{display:flex;align-items:center;gap:8px;padding:10px;background:var(--bg2);border-radius:var(--r-s);text-decoration:none!important}
+.coi:hover{background:var(--pri10)}
+.cii{width:32px;height:32px;border-radius:7px;background:var(--pri10);color:var(--pri);display:grid;place-items:center;font-size:.9rem;flex-shrink:0}
+.cit{font-size:.78rem;font-weight:600;color:var(--t0)}.cil{font-size:.68rem;color:var(--t2);font-weight:500}
+
+/* LIVE DATA */
+.nl li small{display:block;font-size:.68rem;color:var(--t2);line-height:1.3}
+.nl li a{color:var(--t0);font-weight:600}.nl li a:hover{color:var(--pri)}
+.db.live{color:var(--gn);background:var(--gn10)}.db.warn{color:var(--acc);background:var(--acc10)}
+.sy{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.syr{display:flex;align-items:center;gap:8px;font-size:.76rem;padding:7px 10px;background:var(--bg2);border-radius:var(--r-s)}
+.syr b{flex:1;font-weight:600;color:var(--t0);font-family:var(--fm);font-size:.72rem;word-break:break-all}
+.syr span{font-size:.68rem;color:var(--t2);text-align:right}
+.syd{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--t3)}.syd.ok{background:var(--gn)}.syd.bl{background:var(--rd)}.syd.st{background:var(--acc)}
+
+/* FAB */
+.fab{position:fixed;bottom:22px;right:22px;z-index:80;width:52px;height:52px;border-radius:15px;background:var(--priG);color:#fff;font-size:1.3rem;display:grid;place-items:center;box-shadow:var(--sh-l),0 0 0 0 rgba(21,88,176,.4);transition:all .25s;cursor:pointer;animation:fp 3s infinite}
+.fab:hover{transform:scale(1.08)}.fab.hd{display:none}
+@keyframes fp{0%,100%{box-shadow:var(--sh-l),0 0 0 0 rgba(21,88,176,.35)}50%{box-shadow:var(--sh-l),0 0 0 10px rgba(21,88,176,0)}}
+
+.ft{background:var(--bg1);border-top:1px solid var(--bd);padding:14px 20px;text-align:center;font-size:.7rem;color:var(--t3)}.ft a{color:var(--pri);font-weight:600}
+
+@media(max-width:768px){.tb{padding:0 12px;height:52px}.tb-s{display:none}.tb-n{font-size:.86rem}.tb-l{padding:5px 8px;font-size:.74rem}.hero{padding:36px 14px 32px}.hero h1{font-size:1.45rem}.hero h1 span{font-size:.95rem}.hero p{font-size:.84rem}.hero-nums{gap:20px}.dash{padding:18px 12px 36px}.cg{grid-template-columns:1fr}.ms{padding:12px}.mg{max-width:90%}.ab{padding:18px 12px}.cog{grid-template-columns:1fr}.fab{bottom:16px;right:16px;width:46px;height:46px;font-size:1.1rem;border-radius:13px}}
+@media(max-width:420px){.hero h1{font-size:1.2rem}.hn b{font-size:1.15rem}.tb-logo{width:28px;height:28px;font-size:10px;border-radius:7px}}
+/* KARTU DINAMIS */
+.cb p{margin:0}
+.cb .muted{font-size:.74rem;color:var(--t2)}
+.cfa{font-size:.68rem;font-weight:700;color:var(--t2);padding:3px 8px;border-radius:6px;background:var(--bg2)}.cfa:hover{color:var(--pri);background:var(--pri10)}
+.empty{grid-column:1/-1;text-align:center;padding:34px 16px;background:var(--bg1);border:1px dashed var(--bd);border-radius:var(--r-l);color:var(--t2);font-size:.84rem;line-height:1.6}
+.empty code{font-family:var(--fm);font-size:.76rem;background:var(--bg2);padding:2px 6px;border-radius:5px}
+.mb small{color:var(--t2)}
+</style>
+</head>
+<body>
+
+<nav class="tb">
+  <div class="tb-b"><div class="tb-logo">FTI</div><div><div class="tb-n">FTI Assistant</div><div class="tb-s">Universitas Merdeka Malang</div></div></div>
+  <div class="tb-nav">
+    <button class="tb-l on" data-v="home">Beranda</button>
+    <button class="tb-l" data-v="chat">Chat AI</button>
+    <button class="tb-l" data-v="about">Tentang</button>
+  </div>
+  <div class="tb-r"><div class="tsw" id="tsw" title="Ganti Tema"><span class="ti s">☀️</span><span class="ti m">🌙</span></div></div>
+</nav>
+
+<!-- BERANDA: seluruh isi dirender dari data/kb.json (hasil sinkronisasi situs resmi) -->
+<main class="pg on" id="p-home">
+  <div class="hero"><div class="hero-in">
+    <div class="hero-chip" id="hero-chip"><span class="dot"></span> Memuat data situs resmi…</div>
+    <h1>Asisten Informasi FTI<span>Fakultas Teknologi Informasi — UNMER Malang</span></h1>
+    <p>Informasi program studi, biaya, jadwal pendaftaran, dan berita terbaru — diambil langsung dari fti.unmer.ac.id, pmb.unmer.ac.id, dan unmer.ac.id.</p>
+    <div class="hero-nums" id="hero-nums"></div>
+  </div></div>
+  <div class="dash">
+    <div class="dh"><div class="dt">Akses Cepat</div></div>
+    <div class="qr" id="quick"></div>
+    <div class="dh"><div class="dt">Informasi Terkini</div><div class="db" id="lu">Memuat…</div></div>
+    <div class="cg" id="cards"></div>
+  </div>
+</main>
+
+<!-- CHAT -->
+<main class="pg" id="p-chat">
+  <div class="cp">
+    <div class="cht">
+      <div class="chtt">💬 Tanya Seputar FTI UNMER Malang</div>
+      <div class="tgs" id="tags"></div>
+    </div>
+    <div class="ms" id="ms">
+      <div class="wl" id="wm"><div class="wl-a">🤖</div><h3>Halo! Saya Asisten FTI 👋</h3><p>Jawaban saya diambil dari situs resmi FTI, PMB, dan UNMER. Ketik pertanyaan atau pilih topik di atas.</p></div>
+    </div>
+    <div class="tp" id="tp"><div class="ma" style="background:var(--priG);color:#fff">🤖</div><div class="tpd"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>
+    <div class="cin">
+      <div class="ciw"><textarea class="cta" id="ci" placeholder="Ketik pertanyaan Anda..." rows="1"></textarea><button class="sb" id="sb" onclick="send()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
+      <div class="cdi">Sumber: <a href="https://fti.unmer.ac.id" target="_blank">fti.unmer.ac.id</a> · <a href="https://pmb.unmer.ac.id" target="_blank">pmb.unmer.ac.id</a> · <a href="https://unmer.ac.id" target="_blank">unmer.ac.id</a> · <span id="cdi-d"></span></div>
+    </div>
+  </div>
+</main>
+
+<!-- TENTANG -->
+<main class="pg" id="p-about">
+  <div class="ab">
+    <div class="ac"><h2>Tentang Aplikasi</h2><p><strong>FTI Assistant</strong> adalah asisten virtual yang membantu calon mahasiswa, orang tua, dan masyarakat umum mendapatkan informasi seputar Fakultas Teknologi Informasi (FTI) Universitas Merdeka Malang.</p><p>Semua informasi di aplikasi ini <strong>disinkronkan otomatis</strong> dari tiga situs resmi — fti.unmer.ac.id (prioritas), pmb.unmer.ac.id, dan unmer.ac.id — dan setiap jawaban menyertakan tautan ke halaman sumbernya.</p><p><strong>Versi:</strong> 3.0.0 — Prototype</p></div>
+    <div class="ac"><h2>Tentang FTI UNMER Malang</h2><div id="about-fti"><p>Memuat…</p></div></div>
+    <div class="ac"><h2>Kontak</h2><div class="cog" id="about-kontak"></div></div>
+    <div class="ac"><h2>Status Sinkronisasi Data</h2><p id="sync-sum">Belum ada data sinkronisasi.</p><div class="sy" id="sync"></div></div>
+    <div class="ac"><h2>Sumber Data</h2>
+      <p>• <a href="https://fti.unmer.ac.id" target="_blank">fti.unmer.ac.id</a> — Website resmi FTI (prioritas)</p>
+      <p>• <a href="https://pmb.unmer.ac.id" target="_blank">pmb.unmer.ac.id</a> — Portal Penerimaan Mahasiswa Baru</p>
+      <p>• <a href="https://unmer.ac.id" target="_blank">unmer.ac.id</a> — Website resmi UNMER Malang</p>
+      <p style="margin-top:8px;font-size:.78rem;color:var(--t2)">⚠️ Untuk keputusan penting (biaya, jadwal), selalu cek ulang halaman sumber yang ditautkan.</p>
+    </div>
+  </div>
+</main>
+
+<div class="fab" id="fab" onclick="go()" title="Chat dengan Asisten FTI">💬</div>
+<footer class="ft">© 2026 FTI Assistant v3.0 — Prototype · Data dari <a href="https://fti.unmer.ac.id" target="_blank">fti.unmer.ac.id</a>, <a href="https://pmb.unmer.ac.id" target="_blank">pmb.unmer.ac.id</a> & <a href="https://unmer.ac.id" target="_blank">unmer.ac.id</a></footer>
+
+<script>
+/* THEME */
+const sw=document.getElementById('tsw'),th=localStorage.getItem('fti-t')||'light';
+document.documentElement.setAttribute('data-theme',th);
+sw.onclick=()=>{const c=document.documentElement.getAttribute('data-theme'),n=c==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('fti-t',n)};
+
+/* NAV */
+const nl=document.querySelectorAll('.tb-l[data-v]'),ps=document.querySelectorAll('.pg'),fb=document.getElementById('fab');
+function sw2(id){ps.forEach(p=>p.classList.remove('on'));nl.forEach(b=>b.classList.remove('on'));document.getElementById('p-'+id)?.classList.add('on');document.querySelector(`.tb-l[data-v="${id}"]`)?.classList.add('on');fb.classList.toggle('hd',id==='chat');if(id==='chat')setTimeout(()=>{document.getElementById('ms').scrollTop=9e9;document.getElementById('ci').focus()},80)}
+nl.forEach(b=>b.onclick=()=>sw2(b.dataset.v));
+function go(q){sw2('chat');if(q)setTimeout(()=>{document.getElementById('ci').value=q;send()},150)}
+function ask(el){document.getElementById('ci').value=el.dataset.q||el.textContent;send()}
+
+/* ================= DATA SUMBER =================
+   Tidak ada data yang ditulis manual di sini. Semua isi berasal dari data/kb.json
+   (dibuat scripts/update-kb.mjs dari fti.unmer.ac.id, pmb.unmer.ac.id, unmer.ac.id). */
+let KB=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=d=>{if(!d)return'';const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})};
+const clip=(s,n)=>{s=String(s||'');return s.length<=n?s:s.slice(0,n).replace(/\s+\S*$/,'')+'…'};
+const RP=/^\d{1,3}(\.\d{3})+$/;
+const items=()=>KB?KB.items:[];
+const STOP=new Set('yang dan di ke dari apa saja bagaimana berapa cara untuk dengan ini itu ada apakah adalah atau pada saya kami kamu mau ingin tahu info informasi tentang unmer malang universitas merdeka fti tolong mohon bisa dong kah nya kapan dimana mana siapa kenapa mengapa gimana'.split(' '));
+function prep(d){if(!d||!Array.isArray(d.items))return null;
+  d.items=d.items.filter(i=>i.table||(i.text||'').length>=60);
+  for(const i of d.items){i.text=String(i.text||'').replace(/(\w)nbsp(\w)/g,'$1 $2');i._t=(i.title||'').toLowerCase();i._x=((i.text||'')+' '+(i.excerpt||'')).toLowerCase();i._d=i.modified||i.date||''}
+  return d}
+const lines=i=>{const L=String(i.text||'').split('\n').map(s=>s.trim()).filter(Boolean);const k=L.slice(0,6).lastIndexOf(i.title);return k>=0&&k<L.length-1?L.slice(k+1):L};
+const srcDate=i=>i._d?`diperbarui ${fmtD(i._d)}`:`dicek ${fmtD(KB.checked_at)}`;
+const hostOf=i=>i.host||'';
+
+/* Topik → halaman sumber yang paling relevan (pola URL) + kata kunci untuk deteksi & cadangan pencarian */
+const T=[
+ {id:'prodi',s:['program studi','kurikulum'],ic:'🎓',c:'bl',name:'Program Studi',q:'Apa saja program studi di FTI?',kw:['program studi','prodi','jurusan','kurikulum','mata kuliah','gelar','lama studi','profil lulusan','prospek','lulusan','karir','karier'],pick:[/fti\.unmer\.ac\.id\/pendidikan\/program-studi/,/fti\.unmer\.ac\.id\/pendidikan\/kurikulum/]},
+ {id:'biaya',s:['biaya','dpp','bpp','ukt','spp','tagihan'],ic:'💰',c:'gr',name:'Biaya Pendidikan',q:'Berapa biaya kuliah di FTI?',kw:['biaya','uang kuliah','ukt','spp','bpp','dpp','tagihan','her registrasi','herregistrasi','registrasi ulang','bayar','harga','mahal','murah'],pick:[/pmb\.unmer\.ac\.id\/education-costs#/]},
+ {id:'jadwal',s:['jadwal','kapan','gelombang'],ic:'📅',c:'or',name:'Jadwal & Jalur PMB',q:'Kapan jadwal pendaftaran mahasiswa baru?',kw:['jadwal','kapan','gelombang','jalur','undangan','prestasi','non tes','tes','syarat','persyaratan','rapor','raport','dibuka','ditutup','batas'],pick:[/pmb\.unmer\.ac\.id\/schedule#/,/pmb\.unmer\.ac\.id\/news\/1$/]},
+ {id:'daftar',s:['cara','alur','mendaftar','prosedur'],ic:'📝',c:'vi',name:'Cara Daftar',q:'Bagaimana cara mendaftar di UNMER?',kw:['daftar','mendaftar','pendaftaran','alur','cara','prosedur','berkas','formulir','akun','pmb'],pick:[/pmb\.unmer\.ac\.id\/news\/1$/,/pmb\.unmer\.ac\.id\/faq$/,/pmb\.unmer\.ac\.id\/registration-flow$/]},
+ {id:'beasiswa',s:['beasiswa','kip','potongan'],ic:'🏅',c:'gr',name:'Beasiswa & Potongan',q:'Apa saja beasiswa yang tersedia?',kw:['beasiswa','kip','potongan','keringanan','diskon','bantuan'],pick:[/fti\.unmer\.ac\.id\/kemahasiswaan\/beasiswa/,/unmer\.ac\.id\/kip-kuliah/]},
+ {id:'akreditasi',s:['akreditasi'],ic:'🏆',c:'bl',name:'Akreditasi',q:'Apa akreditasi FTI dan UNMER?',kw:['akreditasi','terakreditasi','ban-pt','lam infokom','sertifikat','peringkat'],pick:[/fti\.unmer\.ac\.id\/jaminan-mutu\/akreditasi/]},
+ {id:'kalender',s:['kalender','uts','uas','krs'],ic:'🗓️',c:'or',name:'Kalender Akademik',q:'Bagaimana kalender akademik tahun ini?',kw:['kalender','semester','perkuliahan','kuliah perdana','uts','uas','krs','wisuda','libur','cuti','pkkmb'],pick:[/fti\.unmer\.ac\.id\/pendidikan\/kalender-akademik/]},
+ {id:'kuota',s:['kuota','pagu','daya tampung'],ic:'👥',c:'vi',name:'Kuota Penerimaan',q:'Berapa kuota penerimaan prodi FTI?',kw:['kuota','pagu','daya tampung'],pick:[/pmb\.unmer\.ac\.id\/quota$/]},
+ {id:'profil',s:['visi','misi','sejarah'],ic:'🏛️',c:'bl',name:'Profil, Visi & Misi',q:'Apa visi dan misi FTI?',kw:['profil','sejarah','visi','misi','tujuan','dekan','struktur','pimpinan','berdiri'],pick:[/fti\.unmer\.ac\.id\/profil\/visi-dan-misi/,/fti\.unmer\.ac\.id\/profil\/sejarah/,/fti\.unmer\.ac\.id\/profil\/struktur-organisasi/]},
+ {id:'dosen',s:['dosen'],ic:'👩‍🏫',c:'vi',name:'Dosen & Tendik',q:'Siapa saja dosen FTI?',kw:['dosen','pengajar','tendik','tenaga kependidikan','doktor','profesor'],pick:[/fti\.unmer\.ac\.id\/profil\/dosen-dan-tendik/]},
+ {id:'fasilitas',s:['fasilitas','laboratorium','lab'],ic:'🏢',c:'bl',name:'Fasilitas & Laboratorium',q:'Fasilitas apa saja yang ada di FTI?',kw:['fasilitas','lab','laboratorium','perpustakaan','gedung','ruang','wifi','sarana','klinik','masjid','parkir'],pick:[/fti\.unmer\.ac\.id\/pendidikan\/program-studi/,/unmer\.ac\.id\/fasilitas/]},
+ {id:'kemahasiswaan',s:['organisasi','ukm'],ic:'🎯',c:'rd',name:'Kemahasiswaan',q:'Organisasi mahasiswa apa saja di FTI?',kw:['organisasi','ukm','hima','bem','kemahasiswaan','ormawa'],pick:[/fti\.unmer\.ac\.id\/kemahasiswaan\/organisasi-mahasiswa/,/fti\.unmer\.ac\.id\/kemahasiswaan\/$/]},
+ {id:'penelitian',s:['jurnal','penelitian'],ic:'🔬',c:'gr',name:'Penelitian & Jurnal',q:'Apa saja jurnal dan penelitian FTI?',kw:['penelitian','pengabdian','jurnal','publikasi','riset','senasif','seminar'],pick:[/fti\.unmer\.ac\.id\/penelitian-dan-pengabdian\/jurnal/,/fti\.unmer\.ac\.id\/penelitian-dan-pengabdian\/penelitian/]},
+ {id:'kontak',s:['alamat','kontak','lokasi'],ic:'📍',c:'rd',name:'Kontak & Lokasi',q:'Di mana alamat dan kontak FTI?',kw:['kontak','alamat','lokasi','telepon','telp','whatsapp','email','dimana','di mana','hubungi','maps','instagram'],pick:[/fti\.unmer\.ac\.id\/kontak/]},
+];
+const TID=Object.fromEntries(T.map(t=>[t.id,t]));
+const CARD_TOPICS=['prodi','biaya','jadwal','beasiswa','daftar','akreditasi','kalender','kuota','kontak'];
+
+function tokens(q){return[...new Set(q.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,' ').split(/\s+/).filter(t=>t.length>2&&!STOP.has(t)))]}
+function search(q,n=3,min=3){const tk=Array.isArray(q)?q:tokens(q);if(!tk.length)return[];
+  const need=Array.isArray(q)?1:Math.min(2,tk.length),now=Date.now();
+  return items().map(it=>{let s=0,m=0;for(const t of tk){const a=it._t.includes(t),b=it._x.includes(t);if(a||b)m++;if(a)s+=3;if(b)s+=1}
+    if(m<need)return null;s*=m/tk.length;if(it.fti)s*=1.3;if(it._d&&now-Date.parse(it._d)<180*864e5)s*=1.15;return s>=min?{it,s}:null})
+  .filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,n).map(r=>r.it)}
+function topicItems(t,n=4){const out=[];for(const re of t.pick)for(const i of items())if(re.test(i.url)&&!out.includes(i))out.push(i);
+  const picked=out.length;if(out.length<n)for(const i of search(t.kw,n,2))if(!out.includes(i))out.push(i);const r=out.slice(0,n);r.picked=Math.min(picked,n);return r}
+// Skor topik: kata kunci utama (s) bernilai 3, kata kunci pendukung (kw) bernilai 1
+const hasKw=(l,k)=>new RegExp(`[^\\p{L}]${k}[^\\p{L}]`,'u').test(l);
+function detect(q){const l=' '+q.toLowerCase()+' ';return T.map(t=>({t,s:t.s.reduce((a,k)=>a+(hasKw(l,k)?3:0),0)+t.kw.reduce((a,k)=>a+(hasKw(l,k)?1:0),0)}))
+  .filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.t)}
+
+/* --- format khusus dari tabel/teks sumber --- */
+const cap=s=>String(s).toLowerCase().replace(/\b\p{L}/gu,c=>c.toUpperCase());
+function costRows(i){const t=i.table||[],hdr=t.find(r=>r.length>=3&&!r.some(c=>RP.test(c))&&r.some(c=>/\(/.test(c)));const out=[];
+  for(const r of t){const vi=r.findIndex(c=>RP.test(c));if(vi<1)continue;const vals=r.slice(vi),H=hdr?hdr.slice(-vals.length):vals.map((_,k)=>`Komponen ${k+1}`);
+    out.push({label:cap(r[vi-1]),cells:vals.map((v,k)=>({h:String(H[k]||'').replace(/^Pembayaran\s+/i,''),s:(String(H[k]||'').match(/\((\w+)\)/)||[])[1]||H[k],v}))})}
+  return out}
+const prodiOf=i=>i.title.replace(/^Biaya Pendidikan\s*/i,'');
+function costFilter(its,q){const l=(q||'').toLowerCase();const ti=/teknologi informasi|\bti\b/.test(l),si=/sistem informasi|\bsi\b/.test(l);
+  return its.filter(i=>!(ti^si)||(ti?/teknologi informasi/i.test(i.title):/sistem informasi/i.test(i.title)))}
+function costHtml(its,q){return costFilter(its,q).map(i=>costRows(i).map(r=>`<b>${esc(prodiOf(i))} — ${esc(r.label)}</b><br>`+r.cells.map(c=>`• ${esc(c.h)}: <b>Rp ${esc(c.v)}</b>`).join('<br>')).join('<br><br>')).filter(Boolean).join('<br><br>')}
+function jadwalOf(i){const L=lines(i),a=L.indexOf('Jadwal pendaftaran'),b=L.lastIndexOf('Informasi');
+  return{name:L[0]||i.title,dates:a>=0?L[a+1]:'',info:b>=0?L.slice(b+1).filter(x=>!/^download/i.test(x)).join(' '):''}}
+function jadwalFilter(its,q){const l=(q||'').toLowerCase();const hit=its.filter(i=>l.includes(i.title.replace(/^.*Jalur\s+/,'').toLowerCase()));
+  const exact=hit.filter(i=>!(/\bnon tes\b/.test(l)&&/Jalur Tes$/.test(i.title)));return exact.length?exact:its}
+function jadwalHtml(its,q){return jadwalFilter(its,q).map(i=>{const j=jadwalOf(i);return`• <b>${esc(j.name)}</b>: ${esc(j.dates)}${j.info?`<br><small>${esc(j.info)}</small>`:''}`}).join('<br>')}
+function kuotaRows(i){return(i.table||[]).filter(r=>r.some(c=>/sistem informasi|teknologi informasi/i.test(c))).map(r=>({prodi:r[1]||'',jalur:r[2]||'',gel:r[3]||'',pagu:r[4]||''}))}
+// Ringkas per prodi → gelombang → jalur (baris duplikat di sumber dibuang)
+function kuotaGroups(i){const G=new Map();for(const x of kuotaRows(i)){const p=x.prodi.replace(/^Prodi\s+/,'');if(!G.has(p))G.set(p,new Map());const g=G.get(p);if(!g.has(x.gel))g.set(x.gel,new Map());if(!g.get(x.gel).has(x.jalur))g.get(x.gel).set(x.jalur,x.pagu)}
+  return[...G].sort().map(([p,g])=>({prodi:p,gel:[...g].sort().map(([n,j])=>({name:n,jalur:[...j]}))}))}
+const kuotaFilter=(gs,q)=>{const l=(q||'').toLowerCase(),ti=/teknologi informasi|\bti\b/.test(l),si=/sistem informasi|\bsi\b/.test(l);return gs.filter(g=>!(ti^si)||(ti?/teknologi/i.test(g.prodi):/sistem informasi/i.test(g.prodi)))};
+function kuotaHtml(i,q){return kuotaFilter(kuotaGroups(i),q).map(g=>`<b>${esc(g.prodi)}</b><br>`+g.gel.map(x=>`• ${esc(x.name)}: ${x.jalur.map(([j,n])=>`${esc(j)} <b>${esc(n)}</b>`).join(' · ')}`).join('<br>')).join('<br><br>')}
+function snippet(i,max=900){let out=[],n=0;for(const l of lines(i)){if(n+l.length>max){if(!out.length)out.push(clip(l,max));break}out.push(l);n+=l.length}return out.map(esc).join('<br>')}
+// Cuplikan terfokus: pilih halaman & baris yang paling banyak memuat kata dari pertanyaan
+function focusSnippet(its,q,max=900){const tk=tokens(q||'').filter(t=>t.length>2);let best=null;
+  const P=its.picked??its.length;// halaman utama topik didahulukan; halaman cadangan hanya jika utama tak memuat kata kunci
+  for(const[ix,i]of its.entries()){if(ix>=P&&best)break;const L=lines(i),hit=L.map(l=>{const x=l.toLowerCase();return tk.reduce((a,t)=>a+(x.includes(t)?1:0),0)});const sc=Math.max(0,...hit);
+    if(sc>0&&(!best||sc>best.sc))best={i,L,hit,sc}}
+  if(!best)return{i:its[0],html:snippet(its[0],max)};
+  const keep=new Set();best.hit.forEach((h,k)=>{if(h===best.sc)for(let d=-1;d<=6;d++)if(k+d>=0&&k+d<best.L.length)keep.add(k+d)});
+  const idx=[...keep].sort((a,b)=>a-b);let out=[],n=0,prev=-2;
+  for(const k of idx){const l=best.L[k];if(n+l.length>max)break;if(prev>=0&&k>prev+1)out.push('…');out.push(best.hit[k]===best.sc?`<b>${esc(l)}</b>`:esc(l));n+=l.length;prev=k}
+  return{i:best.i,html:out.join('<br>')}}
+const srcLinks=its=>`<span class="ref">🔗 Sumber: ${its.slice(0,3).map(i=>`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(clip(i.title,48))}</a>`).join(' · ')}</span>`;
+
+function topicBody(t,its,q){
+  if(t.id==='biaya'){const c=costHtml(its.filter(i=>/education-costs#/.test(i.url)),q);if(c)return c+`<br><br><small>Tarif periode terbaru dari pmb.unmer.ac.id. Potongan DPP per jalur: tanyakan "beasiswa".</small>`}
+  if(t.id==='jadwal'){const s=its.filter(i=>/schedule#/.test(i.url));if(s.length)return jadwalHtml(s,q)}
+  if(t.id==='kuota'&&its[0]){const k=kuotaHtml(its[0],q);if(k)return k+'<br><small>Angka = jumlah kursi (pagu) per jalur.</small>'}
+  return null}
+function answerTopic(t,q,also){let its=topicItems(t);if(!its.length)return null;
+  let body=topicBody(t,its,q);
+  if(!body){const f=focusSnippet(its,q);body=f.html;its=[f.i,...its.filter(x=>x!==f.i)]}
+  const more=also.filter(x=>x!==t).slice(0,2).map(x=>`<a href="#" onclick="go(${esc(JSON.stringify(x.q))});return false">${x.ic} ${esc(x.name)}</a>`).join(' · ');
+  return`<strong>${t.ic} ${esc(t.name)}</strong><br>${body}<br>${srcLinks(its)}${more?`<br><small>Lihat juga: ${more}</small>`:''}`}
+function latest(n){const p=items().filter(i=>i.type==='post'&&i.date).sort((a,b)=>b.date.localeCompare(a.date));return[...p.filter(i=>i.fti),...p.filter(i=>!i.fti)].slice(0,n)}
+const listHtml=its=>its.map(i=>`• <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>${i.date?` <small>(${fmtD(i.date)} · ${esc(hostOf(i))})</small>`:''}${i.excerpt?`<br><small>${esc(clip(i.excerpt,170))}</small>`:''}`).join('<br>');
+
+/* --- render beranda --- */
+function cardBody(t,its){const i=its[0];
+  if(t.id==='biaya'){const rows=its.filter(x=>/education-costs#/.test(x.url)).flatMap(x=>costRows(x).map(r=>`<li><strong>${esc(prodiOf(x))} · ${esc(r.label)}</strong><br>${r.cells.map(c=>`${esc(c.s)} Rp ${esc(c.v)}`).join(' · ')}</li>`));if(rows.length)return`<ul>${rows.join('')}</ul>`}
+  if(t.id==='jadwal'){const s=its.filter(x=>/schedule#/.test(x.url)).map(x=>{const j=jadwalOf(x);return`<li><strong>${esc(j.name)}</strong><br>${esc(j.dates)}</li>`});if(s.length)return`<ul>${s.join('')}</ul>`}
+  if(t.id==='kuota'){const gs=kuotaGroups(i);if(gs.length)return`<ul>${gs.map(g=>{const g1=g.gel[0];return`<li><strong>${esc(g.prodi)} · ${esc(g1.name)}</strong><br>${g1.jalur.map(([j,n])=>`${esc(j)} ${esc(n)}`).join(' · ')}</li>`}).join('')}</ul><p class="muted">Pagu (kursi) per jalur. Gelombang lain: tanyakan "kuota".</p>`}
+  return`<p>${esc(clip(lines(i).join(' '),260))}</p>`}
+function card(t,its,body){const i=its[0];return`<div class="cd"><div class="cdh"><div class="ci ${t.c||'bl'}">${t.ic}</div><div><div class="ct">${esc(t.name)}</div><div class="cs">${esc(hostOf(i))} · ${srcDate(i)}</div></div></div><div class="cb">${body}</div><div class="cf"><a class="cfs" href="${esc(i.url)}" target="_blank" rel="noopener">🔗 Selengkapnya</a><button class="cfa" onclick='go(${esc(JSON.stringify(t.q))})'>💬 Tanya</button></div></div>`}
+function renderHome(){
+  const cards=document.getElementById('cards'),lu=document.getElementById('lu'),chip=document.getElementById('hero-chip'),nums=document.getElementById('hero-nums');
+  document.getElementById('quick').innerHTML=['prodi','biaya','jadwal','daftar','beasiswa','fasilitas'].map(id=>TID[id]).map(t=>`<button class="qb" onclick='go(${esc(JSON.stringify(t.q))})'>${t.ic} ${esc(t.name)}</button>`).join('')+`<button class="qb" onclick="go('Apa berita terbaru dari FTI?')">🆕 Berita Terbaru</button>`;
+  document.getElementById('tags').innerHTML=T.map(t=>`<button class="tg" data-q="${esc(t.q)}" onclick="ask(this)">${t.ic} ${esc(t.name)}</button>`).join('')+`<button class="tg" data-q="Apa berita terbaru dari FTI?" onclick="ask(this)">🆕 Berita terbaru</button>`;
+  if(!KB||!KB.items.length){
+    lu.textContent='⚠️ Data belum tersedia';lu.className='db warn';chip.innerHTML='<span class="dot"></span> Data situs resmi belum tersedia';nums.innerHTML='';
+    cards.innerHTML=`<div class="empty">Data dari situs resmi belum tersedia.<br>Jalankan <code>node scripts/update-kb.mjs</code> lalu muat ulang halaman.</div>`;return}
+  lu.textContent=`🔄 Data situs: ${fmtD(KB.updated_at)}`;lu.className='db live';lu.title=`Terakhir dicek: ${fmtD(KB.checked_at)}`;
+  document.getElementById('cdi-d').textContent=`sinkron ${fmtD(KB.updated_at)}`;
+  // Chip PMB: tahun akademik terbaru di pmb.unmer.ac.id + status buka/tutup dari jadwal pendaftaran
+  const yrs=items().filter(i=>i.host==='pmb.unmer.ac.id').flatMap(i=>[...(i.title+' '+i.text).matchAll(/(20\d\d)\/(20\d\d)/g)].map(m=>m[0])).sort();const ta=yrs.pop();
+  const MON={jan:0,feb:1,mar:2,apr:3,may:4,mei:4,jun:5,jul:6,aug:7,agu:7,sep:8,oct:9,okt:9,nov:10,dec:11,des:11};
+  const pd=s=>{const m=/(\d{1,2})-([A-Za-z]{3})-(\d{4})/.exec(s||'');return m?new Date(+m[3],MON[m[2].toLowerCase()]??0,+m[1]):null};
+  const open=items().filter(i=>/schedule#/.test(i.url)).some(i=>{const[a,b]=(jadwalOf(i).dates||'').split(/\s+s\.?d\.?\s+/);const s=pd(a),e=pd(b),n=new Date();return s&&e&&n>=s&&n<=new Date(e.getTime()+864e5)});
+  chip.innerHTML=`<span class="dot"${open?'':' style="background:#fbbf24"'}></span> ${ta?`PMB ${esc(ta)} `:'PMB UNMER '}${open?'Dibuka':'— cek jadwal'}`;
+  // Angka hero: dari beranda fti.unmer.ac.id + status akreditasi institusi
+  const home=items().find(i=>/^https:\/\/fti\.unmer\.ac\.id\/?$/.test(i.url));const st=home?[...home.text.matchAll(/(\d+)\s*\n?\s*(Program Studi|Dosen|Tenaga Kependidikan|Doktor)\b/g)].map(m=>[m[1],m[2]]):[];
+  const akr=items().find(i=>/jaminan-mutu\/akreditasi/.test(i.url));const ak=akr&&(/Institusi[^\n]*?\b(Unggul|Baik Sekali|Baik)\b/.exec(akr.text)||[])[1];
+  nums.innerHTML=st.slice(0,4).map(([n,l])=>`<div class="hn"><b>${esc(n)}</b><small>${esc(l)}</small></div>`).join('')+(ak?`<div class="hn"><b>${esc(ak)}</b><small>Akreditasi Institusi</small></div>`:'');
+  // Kartu topik
+  const html=[];
+  for(const id of CARD_TOPICS){const t=TID[id],its=topicItems(t,4);if(its.length)html.push(card(t,its,cardBody(t,its)))}
+  const nw=latest(5);if(nw.length)html.push(`<div class="cd"><div class="cdh"><div class="ci rd">📰</div><div><div class="ct">Berita Terbaru</div><div class="cs">fti.unmer.ac.id & unmer.ac.id</div></div></div><div class="cb"><ul class="nl">${nw.map(i=>`<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a><small>${fmtD(i.date)} · ${esc(i.host)}</small></li>`).join('')}</ul></div><div class="cf"><a class="cfs" href="https://fti.unmer.ac.id/informasi/berita/" target="_blank">🔗 Berita FTI</a><button class="cfa" onclick="go('Apa berita terbaru dari FTI?')">💬 Tanya</button></div></div>`);
+  cards.innerHTML=html.join('')}
+
+/* --- render tentang --- */
+function renderAbout(){
+  const af=document.getElementById('about-fti'),ak=document.getElementById('about-kontak');
+  if(!KB||!KB.items.length){af.innerHTML='<p>Data belum tersedia.</p>';ak.innerHTML='';renderSync();return}
+  const pr=items().find(i=>/fti\.unmer\.ac\.id\/profil\/$/.test(i.url))||topicItems(TID.profil,1)[0];
+  const rel=[/visi-dan-misi/,/profil\/sejarah/,/struktur-organisasi/,/program-studi/].map(re=>items().find(i=>i.host==='fti.unmer.ac.id'&&re.test(i.url))).filter(Boolean);
+  af.innerHTML=pr?`<p>${snippet(pr,700)}</p><p style="font-size:.78rem">${rel.map(i=>`<a href="${esc(i.url)}" target="_blank">${esc(i.title)}</a>`).join(' · ')} <span style="color:var(--t3)">— ${esc(pr.host)}, ${srcDate(pr)}</span></p>`:'<p>Tidak ditemukan.</p>';
+  const k=topicItems(TID.kontak,1)[0];
+  if(k){const L=lines(k),a=L.indexOf('Informasi Kontak'),b=L.findIndex(x=>/^Hubungi Kami/i.test(x));const P=L.slice(a>=0?a+1:0,b>a?b:L.length);
+    const IC={alamat:'📍',telepon:'📞',email:'✉️',instagram:'📸',whatsapp:'📱',cp:'📱'};const pairs=[];for(let x=0;x+1<P.length;x+=2)pairs.push([P[x],P[x+1]]);
+    ak.innerHTML=pairs.map(([l,v])=>{const ic=Object.entries(IC).find(([key])=>l.toLowerCase().includes(key))?.[1]||'ℹ️';
+      const href=/@/.test(v)&&/\./.test(v)&&!/^@/.test(v)?`mailto:${v}`:/^@/.test(v)?`https://instagram.com/${v.slice(1)}`:/^\+?[\d()\s-]{8,}$/.test(v)?`tel:${v.replace(/[^\d+]/g,'')}`:'';
+      const inner=`<div class="cii">${ic}</div><div><div class="cit">${esc(v)}</div><div class="cil">${esc(l)}</div></div>`;
+      return href?`<a class="coi" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="coi">${inner}</div>`}).join('')+`<div class="coi" style="grid-column:1/-1;background:none;padding:2px 0"><div class="cil">Sumber: <a href="${esc(k.url)}" target="_blank">${esc(k.url)}</a> · ${srcDate(k)}</div></div>`}
+  renderSync()}
+function renderSync(){if(!KB)return;const src=KB.sources||[],okN=src.filter(s=>s.ok).length;
+  document.getElementById('sync-sum').innerHTML=`Terakhir dicek <strong>${fmtD(KB.checked_at)}</strong> · data berubah terakhir <strong>${fmtD(KB.updated_at)}</strong> · ${KB.items.length} halaman dari ${okN}/${src.length} sumber.`;
+  document.getElementById('sync').innerHTML=src.map(s=>{const c=s.blocked?'bl':s.stale?'st':s.ok?'ok':'',stx=s.blocked&&!s.items?'Diblokir Cloudflare':s.stale?`Memakai data terakhir (${s.items})`:s.ok?`${s.items} halaman`:(s.error||'Gagal');
+    return`<div class="syr"><i class="syd ${c}"></i><b>${esc(s.host)}</b><span>${esc(stx)}${s.last_ok?`<br>OK terakhir ${fmtD(s.last_ok)}`:''}</span></div>`}).join('')}
+
+/* ================= CHAT ================= */
+const me=document.getElementById('ms'),ci=document.getElementById('ci'),sbn=document.getElementById('sb'),tpe=document.getElementById('tp');
+ci.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,100)+'px'});
+ci.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+function now(){return new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
+function addM(h,w){const wm=document.getElementById('wm');if(wm)wm.remove();const d=document.createElement('div');d.className='mg '+w;const av=w==='b'?'🤖':'👤';d.innerHTML=`<div class="ma">${av}</div><div><div class="mb">${w==='u'?esc(h):h}</div><div class="mt">${now()}</div></div>`;me.appendChild(d);me.scrollTop=me.scrollHeight}
+function showT(){tpe.classList.add('on');me.scrollTop=me.scrollHeight}
+function hideT(){tpe.classList.remove('on')}
+const GREET=/^(halo|hai|hi|hello|hey|selamat (pagi|siang|sore|malam)|pagi|siang|sore|malam|assalamualaikum|permisi)\b/i,THANKS=/\b(terima kasih|makasih|thanks|thank you|trims|tq)\b/i;
+function fallback(){return`Maaf, saya belum menemukan jawaban yang cocok di situs resmi. 🙏 Coba salah satu topik berikut:<br>${T.map(t=>`• <a href="#" onclick="go(${esc(JSON.stringify(t.q))});return false">${t.ic} ${esc(t.name)}</a>`).join('<br>')}<br><br>Atau kunjungi <a href="https://fti.unmer.ac.id" target="_blank">fti.unmer.ac.id</a>.`}
+
+/* AI (opsional) — konteks diambil dari data sumber, bukan fakta yang ditulis manual */
+const SYS=`Kamu adalah asisten virtual Fakultas Teknologi Informasi (FTI) Universitas Merdeka Malang. Jawab dalam Bahasa Indonesia, singkat dan jelas, HANYA berdasarkan KONTEKS dari situs resmi yang diberikan. Jika konteks tidak memuat jawabannya, katakan tidak tahu dan arahkan ke fti.unmer.ac.id. Sertakan tautan sumber. Gunakan HTML sederhana (b, br, a href), jangan markdown.`;
+async function aiCall(q,ctx){if(!ctx)return null;try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYS,messages:[{role:'user',content:`KONTEKS DARI SITUS RESMI:\n${ctx}\n\nPERTANYAAN: ${q}`}]})});if(!r.ok)throw new Error('err');const d=await r.json();return d.content?.map(c=>c.text||'').join('')||null}catch(e){return null}}
+
+function reply(t){
+  if(!KB||!KB.items.length)return GREET.test(t)?'Halo! 👋 Data dari situs resmi sedang belum tersedia. Silakan kunjungi <a href="https://fti.unmer.ac.id" target="_blank">fti.unmer.ac.id</a>.':null;
+  if(/\b(terbaru|terkini|berita|pengumuman|news)\b/i.test(t)&&!detect(t).some(x=>['biaya','jadwal','kuota','beasiswa'].includes(x.id))){const n=latest(5);if(n.length)return`<strong>📰 Berita terbaru dari situs resmi</strong><br>${listHtml(n)}`}
+  const tp=detect(t);for(const x of tp){const a=answerTopic(x,t,tp);if(a)return a}
+  const rel=search(t,3);if(rel.length)return`Berikut informasi relevan dari situs resmi:<br>${listHtml(rel)}`;
+  if(THANKS.test(t))return'Sama-sama! 😊 Silakan bertanya lagi kapan saja.';
+  if(GREET.test(t))return`Halo! 👋 Saya bisa membantu informasi ${T.slice(0,6).map(x=>x.name).join(', ')}, dan lainnya — semuanya dari situs resmi. Silakan pilih topik di atas atau ketik pertanyaan.`;
+  return null}
+async function send(){const t=ci.value.trim();if(!t)return;addM(t,'u');ci.value='';ci.style.height='auto';sbn.disabled=true;showT();
+  const r=reply(t);
+  if(r){setTimeout(()=>{hideT();addM(r,'b');sbn.disabled=false;ci.focus()},300+Math.random()*400);return}
+  const ctx=search(t,3,1).map(i=>`- ${i.title} (${i.url}): ${clip(i.text,600)}`).join('\n');
+  const ai=await aiCall(t,ctx);hideT();
+  addM(ai?ai.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>'):fallback(),'b');
+  sbn.disabled=false;ci.focus()}
+
+/* ================= MUAT DATA =================
+   file:// → data/kb.js ; http(s) → data/kb.json (selalu versi terbaru) */
+function setKB(d){KB=prep(d);renderHome();renderAbout()}
+if(location.protocol==='file:'){const s=document.createElement('script');s.src='data/kb.js';s.onload=()=>setKB(window.FTI_KB);s.onerror=()=>setKB(null);document.head.appendChild(s)}
+else fetch('data/kb.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(setKB).catch(()=>setKB(null));
+</script>
+</body>
+</html>
