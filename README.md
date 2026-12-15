@@ -93,7 +93,5 @@ mengirim notifikasi kegagalan workflow.
 
 ## Deploy
 
-1. Push folder ini ke repo GitHub. Workflow `.github/workflows/update-kb.yml` otomatis berjalan
-   pukul 00:00 dan 12:00 WIB, atau bisa dijalankan manual lewat tab **Actions → Run workflow**.
-2. Hubungkan repo ke **Vercel** (tanpa build step) atau aktifkan **GitHub Pages**. Setiap commit
-   data dari workflow akan memicu deploy ulang. `vercel.json` mengarahkan `/` ke `FTI_Assist.html`.
+Workflow `.github/workflows/update-kb.yml` otomatis berjalan pukul 00:00 dan 12:00 WIB, atau bisa
+dijalankan manual lewat tab **Actions → Run workflow**. Setiap perubahan data di-commit ke repo ini.
